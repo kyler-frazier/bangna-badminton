@@ -1,0 +1,58 @@
+---
+// The bare address (no language in the path) only picks a language and redirects:
+// 1. Thai if Thai is anywhere in the browser's languages;
+// 2. else the first of Chinese/English in the browser's order; anything else gets English.
+// Crawlers and no-JS visitors get Thai. The #section is kept.
+// Nothing is remembered: the language lives in the URL.
+import { pathFor } from '../i18n/strings';
+
+const paths = { th: pathFor('th', ''), en: pathFor('en', ''), zh: pathFor('zh', '') };
+---
+
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>สนามแบดมินตันบางนา</title>
+    <script is:inline define:vars={{ paths }}>
+      (function () {
+        // An earlier version remembered the flag-menu pick here; clear it.
+        try {
+          localStorage.removeItem('lang');
+        } catch (e) {}
+        var ua = navigator.userAgent || '';
+        var langs = (
+          navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']
+        ).map(function (l) {
+          return String(l).toLowerCase();
+        });
+        var pick = 'en';
+        if (/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse/i.test(ua)) pick = 'th';
+        else if (
+          langs.some(function (l) {
+            return l.indexOf('th') === 0;
+          })
+        )
+          pick = 'th';
+        else {
+          for (var i = 0; i < langs.length; i++) {
+            if (langs[i].indexOf('zh') === 0) {
+              pick = 'zh';
+              break;
+            }
+            if (langs[i].indexOf('en') === 0) break;
+          }
+        }
+        location.replace(paths[pick] + location.hash);
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0; url=${paths.th}`} />
+    </noscript>
+  </head>
+  <body>
+    <a href={paths.th}>สนามแบดมินตันบางนา</a>
+  </body>
+</html>

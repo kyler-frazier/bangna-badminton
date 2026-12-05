@@ -1,0 +1,213 @@
+---
+import '../styles/global.css';
+import { languages, strings, pathFor, asset, type Lang } from '../i18n/strings';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+const sections = [
+  { id: 'home', label: t.nav.home },
+  { id: 'about', label: t.nav.about },
+  { id: 'contact', label: t.nav.contact },
+];
+const langs = Object.keys(languages) as Lang[];
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+
+<!doctype html>
+<html lang={languages[lang].hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Not public yet: remove this line at launch (and public/robots.txt Disallow). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{t.siteName}</title>
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    {langs.map((l) => (
+      <link rel="alternate" hreflang={languages[l].hreflang} href={site + pathFor(l, '')} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={site + asset('')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class={`lang-${lang}`}>
+    <header class="top">
+      <nav class="pill" aria-label="Main">
+        <span class="pill-blob" aria-hidden="true"></span>
+        {sections.map((s, i) => (
+          <a href={`#${s.id}`} data-section={s.id} aria-current={i === 0 ? 'true' : undefined}>
+            {s.label}
+          </a>
+        ))}
+      </nav>
+
+      <details class="lang">
+        <summary aria-label="Language">
+          <img src={asset(`flags/${languages[lang].flag}.svg`)} alt="" width="24" height="18" />
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3 4.5 6 7.5 9 4.5" />
+          </svg>
+        </summary>
+        <ul>
+          {langs.map((l) => (
+            <li>
+              <a
+                href={pathFor(l, '')}
+                data-base={pathFor(l, '')}
+                hreflang={languages[l].hreflang}
+                lang={languages[l].hreflang}
+                aria-current={l === lang ? 'true' : undefined}
+              >
+                <img src={asset(`flags/${languages[l].flag}.svg`)} alt="" width="24" height="18" />
+                {languages[l].name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-name">{t.siteName}</p>
+      <ul>
+        {sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`}>{s.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        © {new Date().getFullYear()} {t.siteName}
+      </p>
+    </footer>
+
+    <script>
+      // ---------- Language menu: close on outside click or Escape ----------
+      const menu = document.querySelector<HTMLDetailsElement>('details.lang')!;
+      document.addEventListener('click', (e) => {
+        if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') menu.open = false;
+      });
+
+      // ---------- Pill: highlight follows the section in view ----------
+      const pill = document.querySelector<HTMLElement>('.pill')!;
+      const blob = pill.querySelector<HTMLElement>('.pill-blob')!;
+      const links = [...pill.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+      const ids = links.map((a) => a.dataset.section!);
+      const sections = ids.map((id) => document.getElementById(id)!);
+      const langLinks = [...document.querySelectorAll<HTMLAnchorElement>('.lang a[data-base]')];
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let current = -1;
+
+      // Move the blob behind link i. The edge in the direction of travel leads and the
+      // trailing edge catches up a moment later, both on an overshooting curve, so the
+      // blob stretches like a droplet, then springs back into shape.
+      function moveBlob(i: number, animate: boolean) {
+        const a = links[i];
+        const left = a.offsetLeft;
+        const right = pill.clientWidth - (a.offsetLeft + a.offsetWidth);
+        const spring = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+        if (!animate || reduceMotion) {
+          blob.style.transition = 'none';
+        } else {
+          const lead = `0.35s ${spring}`;
+          const trail = `0.55s ${spring} 0.08s`;
+          blob.style.transition = i > current ? `right ${lead}, left ${trail}` : `left ${lead}, right ${trail}`;
+          blob.animate(
+            [
+              { transform: 'scaleY(1)' },
+              { transform: 'scaleY(0.8)', offset: 0.35 },
+              { transform: 'scaleY(1.08)', offset: 0.7 },
+              { transform: 'scaleY(1)' },
+            ],
+            { duration: 600, easing: 'ease-out' },
+          );
+        }
+        blob.style.left = `${left}px`;
+        blob.style.right = `${right}px`;
+      }
+
+      function setActive(i: number, animate = true) {
+        if (i === current) return;
+        const first = current === -1;
+        moveBlob(i, animate && !first);
+        current = i;
+        links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+        const hash = i === 0 ? '' : `#${ids[i]}`;
+        // Not on first load: the browser may not have jumped to a #section link yet.
+        if (!first) history.replaceState(null, '', location.pathname + hash);
+        langLinks.forEach((a) => (a.href = a.dataset.base + hash)); // keep the section when switching language
+      }
+
+      // The active section is the last one whose top has passed the middle of the screen.
+      function sectionInView() {
+        const mid = innerHeight / 2;
+        let idx = 0;
+        sections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= mid) idx = i;
+        });
+        // At the very bottom, the last section wins even if it's short.
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) idx = sections.length - 1;
+        return idx;
+      }
+
+      let ticking = false;
+      addEventListener(
+        'scroll',
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            ticking = false;
+            setActive(sectionInView());
+          });
+        },
+        { passive: true },
+      );
+      addEventListener('resize', () => moveBlob(current, false));
+      document.fonts?.ready.then(() => moveBlob(current, false));
+      setActive(sectionInView(), false);
+
+      // ---------- Swipe left/right on touchscreens: next/previous section ----------
+      let start: { x: number; y: number; t: number } | null = null;
+      document.addEventListener(
+        'touchstart',
+        (e) => {
+          const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+          start =
+            e.touches.length === 1 && !zoomed
+              ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }
+              : null;
+        },
+        { passive: true },
+      );
+      document.addEventListener(
+        'touchend',
+        (e) => {
+          if (!start) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          const quick = Date.now() - start.t < 800;
+          start = null;
+          if (!quick || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+          const target = current + (dx < 0 ? 1 : -1);
+          if (target >= 0 && target < sections.length) sections[target].scrollIntoView({ behavior: 'smooth' });
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+name: Bug report
+description: Something on the website looks broken or doesn't work
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. For bookings or questions about the court,
+        please use the contact details on the website instead.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you submit
+      options:
+        - label: >-
+            I searched [existing issues](https://github.com/kyler-frazier/bangna-badminton/issues?q=is%3Aissue)
+            and this hasn't been reported.
+          required: true
+        - label: I reloaded the page and it still happens.
+          required: true
+        - label: This report covers a single problem.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem. Include what you expected to happen instead.
+      placeholder: |
+        The language menu doesn't open on my phone.
+        I expected it to show the three languages.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, including the language (/th/, /en/ or /zh/).
+      placeholder: e.g. https://kyler-frazier.github.io/bangna-badminton/en/#contact
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, OS and browser
+      placeholder: e.g. iPhone 15, iOS 26, Safari
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or screen recording
+  - type: checkboxes
+    id: ai
+    attributes:
+      label: AI assistance
+      description: >-
+        AI tools are welcome, but a person needs to stand behind every report. See
+        [our AI policy](https://github.com/kyler-frazier/bangna-badminton/blob/main/CONTRIBUTING.md#using-ai-tools).
+      options:
+        - label: >-
+            If I used AI to help write this, I reviewed and edited it, and I reproduced the problem
+            myself.
+          required: true

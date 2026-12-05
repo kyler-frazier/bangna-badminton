@@ -1,0 +1,58 @@
+---
+// The whole site for one language: one continuous page with three sections.
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { strings, mapEmbedQuery, asset, type Lang } from '../i18n/strings';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings[lang];
+
+// Landing background photo (public/images/, resized to 2400px webp, metadata stripped).
+const landingImage = `url(${asset('images/landing.webp')})`;
+
+const mapLang = { th: 'th', en: 'en', zh: 'zh-CN' }[lang];
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedQuery)}&hl=${mapLang}&z=16&output=embed`;
+---
+
+<Base lang={lang}>
+  <section id="home" class="landing" style={landingImage ? `--landing-image: ${landingImage}` : undefined}>
+    <h1>{t.siteName}</h1>
+  </section>
+
+  <section id="about" class="about">
+    <h2>{t.nav.about}</h2>
+    <img class="about-photo" src={asset('images/about.webp')} alt={t.aboutPhotoAlt} loading="lazy" />
+    <p>{t.about}</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>{t.nav.contact}</h2>
+    <iframe
+      class="map"
+      src={mapEmbed}
+      title="Google Maps"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+    <ul>
+      {t.contact.map((l) => (
+        <li>
+          {l.href ? (
+            <a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+              <Icon name={l.icon} />
+              <span>{l.label}</span>
+            </a>
+          ) : (
+            <div class="row">
+              <Icon name={l.icon} />
+              <span>{l.label}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

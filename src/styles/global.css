@@ -1,0 +1,365 @@
+:root {
+  --ink: #2b2420;
+  --muted: #6f655d;
+  --line: rgba(43, 36, 32, 0.12);
+  --bg: #ffffff;
+  --font-body: 'Noto Sans Thai', 'Noto Sans SC', system-ui, sans-serif;
+  --font-head: 'Mitr', 'Noto Sans Thai', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+body.lang-zh {
+  --font-body: 'Noto Sans SC', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-head: 'Noto Sans SC', 'Mitr', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Top: nav pill (center) + language (right) ---------- */
+.top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.pill {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.pill a {
+  position: relative;
+  z-index: 1;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.pill a:hover {
+  color: var(--ink);
+}
+
+.pill a[aria-current='true'] {
+  color: #fff;
+}
+
+/* The dark highlight behind the active tab; moved by the script in Base.astro. */
+.pill-blob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  right: 66%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.lang {
+  grid-column: 3;
+  justify-self: end;
+  position: relative;
+}
+
+.lang summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lang summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang summary:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.lang img {
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.caret {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+
+.lang[open] .caret {
+  transform: rotate(180deg);
+}
+
+.lang ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  min-width: 150px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -12px rgba(43, 36, 32, 0.3);
+}
+
+.lang ul a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.lang ul a:hover,
+.lang ul a[aria-current='true'] {
+  background: rgba(43, 36, 32, 0.06);
+}
+
+@media (max-width: 420px) {
+  .top {
+    padding: 12px 8px;
+  }
+  .pill a {
+    padding: 4px 10px;
+  }
+}
+
+/* ---------- Landing ---------- */
+/* Photo: set --landing-image in components/Site.astro once photos arrive. */
+.landing {
+  /* Vignette shape. Portrait screens use a much wider ellipse, so the sides barely
+     fade and the top/bottom fade with a slight curve. */
+  --vignette: ellipse at center;
+  --v-clear: 50%;
+  --v-mid: 0.5;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 80px 16px;
+  text-align: center;
+  background:
+    /* Bottom fade so the photo blends into the white section below. */
+    linear-gradient(transparent 88%, #fff),
+    radial-gradient(var(--vignette), transparent var(--v-clear), rgba(255, 255, 255, var(--v-mid)) 72%, #fff 92%),
+    var(--landing-image, linear-gradient(#cfc6bb, #cfc6bb)) center / cover no-repeat;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .landing {
+    --vignette: ellipse 220% 58% at center;
+    --v-clear: 60%;
+    --v-mid: 0.35;
+  }
+}
+
+.landing h1 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 9vw, 6.5rem);
+  line-height: 1.15;
+  max-width: 14ch;
+  /* White so it reads on the dark court photo. */
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Section titles (About, Contact): same words as the nav pill ---------- */
+.about h2,
+.contact h2 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.about h2 {
+  margin-bottom: 32px;
+}
+
+/* ---------- About ---------- */
+.about {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 88px 16px 64px;
+}
+
+.about-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  /* Near the top, but low enough to keep the faces in the family photo. */
+  object-position: center 22%;
+  border-radius: 12px;
+  background: #e9e4dd;
+}
+
+.about p {
+  margin: 32px 0 0;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  padding: 96px 16px 64px;
+}
+
+.contact ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.contact a,
+.contact .row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact a {
+  text-decoration: none;
+}
+
+.contact a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact .icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0.1em;
+  color: var(--muted);
+}
+
+.contact .map {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 12px;
+  background: #e9e4dd;
+}
+
+/* ---------- Footer: quick links + copyright ---------- */
+.site-footer {
+  background: #8c4a35; /* dark terracotta, "earth" under the page */
+  padding: 32px 16px 40px;
+  text-align: center;
+  color: #f6e2d8;
+  font-size: 0.9375rem;
+}
+
+.site-footer .footer-name {
+  margin-bottom: 12px;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer p {
+  margin: 0;
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/kyler-frazier/bangna-badminton/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
+  - name: Bookings and questions about the court
+    url: https://kyler-frazier.github.io/bangna-badminton/en/#contact
+    about: For bookings, prices or opening hours, contact the court directly.
