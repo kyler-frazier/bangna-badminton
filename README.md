@@ -7,7 +7,7 @@ A static site built with [Astro](https://astro.build) and hosted on GitHub Pages
 
 ```sh
 npm ci
-npm run dev     # http://localhost:4321/bangna-badminton/
+npm run dev     # http://localhost:4321/
 ```
 
 ## Contributing

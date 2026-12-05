@@ -35,7 +35,7 @@ body:
     attributes:
       label: Page
       description: The address of the page, including the language (/th/, /en/ or /zh/).
-      placeholder: e.g. https://kyler-frazier.github.io/bangna-badminton/en/#contact
+      placeholder: e.g. https://www.bangnabadminton.com/en/#contact
     validations:
       required: true
   - type: textarea

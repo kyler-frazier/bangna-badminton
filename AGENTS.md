@@ -24,13 +24,11 @@ Website for สนามแบดมินตันบางนา (Bangna Badmi
 
 ## Dev
 
-- `npm ci`, `npm run dev` (http://localhost:4321/bangna-badminton/), `npm run build`, `npm run check` (formatting; `npm run format` fixes it).
+- `npm ci`, `npm run dev` (http://localhost:4321/), `npm run build`, `npm run check` (formatting; `npm run format` fixes it).
 - `main` is protected: every change goes through a pull request (squash merge only), and "Format and build" and "Secret scan" must pass. Merging deploys via `.github/workflows/deploy.yml`. CodeQL also runs on every pull request and push.
 - Actions are pinned to commit SHAs with the version in a comment; Dependabot updates them monthly.
 
-## Launch checklist (www.bangnabadminton.com, not done yet)
+## Hosting
 
-1. `astro.config.mjs`: `site: 'https://www.bangnabadminton.com'`, remove `base`.
-2. Add `public/CNAME` containing `www.bangnabadminton.com`; set the custom domain in repo Settings → Pages, enforce HTTPS.
-3. DNS: `www` CNAME → `kyler-frazier.github.io`; apex `bangnabadminton.com` A records → GitHub Pages IPs (185.199.108–111.153), which GitHub redirects to `www`.
-4. Remove the `noindex` meta in `Base.astro` and the `Disallow` in `public/robots.txt`.
+- Live at https://www.bangnabadminton.com (GitHub Pages custom domain, set in repo Settings → Pages, HTTPS enforced). The apex redirects to `www`.
+- DNS at Porkbun: `www` CNAME → `kyler-frazier.github.io`; apex A/AAAA → GitHub Pages addresses.

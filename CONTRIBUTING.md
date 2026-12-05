@@ -7,7 +7,7 @@ stays small on purpose. The most useful help is:
 - **Translation fixes:** the Thai and Chinese text reads unnaturally or has a mistake.
 
 For booking, prices or anything about the court itself, please use the contact details on
-[the website](https://kyler-frazier.github.io/bangna-badminton/), not an issue.
+[the website](https://www.bangnabadminton.com/), not an issue.
 
 This repository is public but not open source (see [LICENSE](LICENSE)). By opening an issue or pull
 request, you agree that your contribution may be used in this website.
@@ -41,7 +41,7 @@ Requirements: Node.js 22+.
 
 ```sh
 npm ci
-npm run dev     # http://localhost:4321/bangna-badminton/
+npm run dev     # http://localhost:4321/
 ```
 
 All site text is in `src/i18n/strings.ts`. [AGENTS.md](AGENTS.md) describes how the site is laid

@@ -1,12 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// While the site lives at <user>.github.io/bangna-badminton, `base` must be the repo name.
-// When www.bangnabadminton.com goes live: set site to 'https://www.bangnabadminton.com',
-// remove `base`, add public/CNAME, and drop the noindex (see AGENTS.md).
 export default defineConfig({
-  site: 'https://kyler-frazier.github.io',
-  base: '/bangna-badminton',
+  site: 'https://www.bangnabadminton.com',
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'th',
