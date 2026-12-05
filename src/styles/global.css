@@ -363,3 +363,8 @@ img {
 .site-footer p {
   margin: 0;
 }
+
+/* Chinese pages use the English name, so it keeps the English heading font. */
+body.lang-zh .site-name {
+  font-family: 'Mitr', system-ui, sans-serif;
+}
