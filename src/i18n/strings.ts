@@ -59,7 +59,8 @@ export const strings = {
     contact: [maps, addressEn, phoneIntl],
   },
   zh: {
-    siteName: 'Bangna Badminton', // TODO: Chinese name, if any
+    siteName: 'Bangna Badminton', // same as English, no Chinese name
+    siteNameLang: 'en',
     nav: { home: '首页', about: '关于我们', contact: '联系我们' },
     about: aboutZh,
     aboutPhotoAlt: aboutPhotoAlt.zh,

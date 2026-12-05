@@ -19,7 +19,9 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedQu
 
 <Base lang={lang}>
   <section id="home" class="landing" style={landingImage ? `--landing-image: ${landingImage}` : undefined}>
-    <h1>{t.siteName}</h1>
+    <h1 class="site-name" lang={'siteNameLang' in t ? t.siteNameLang : undefined}>
+      {t.siteName}
+    </h1>
   </section>
 
   <section id="about" class="about">

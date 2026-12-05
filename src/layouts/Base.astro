@@ -79,7 +79,9 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     </main>
 
     <footer class="site-footer">
-      <p class="footer-name">{t.siteName}</p>
+      <p class="footer-name site-name" lang={'siteNameLang' in t ? t.siteNameLang : undefined}>
+        {t.siteName}
+      </p>
       <ul>
         {sections.map((s) => (
           <li>
