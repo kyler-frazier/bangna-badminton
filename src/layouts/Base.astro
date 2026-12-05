@@ -22,8 +22,6 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Not public yet: remove this line at launch (and public/robots.txt Disallow). -->
-    <meta name="robots" content="noindex, nofollow" />
     <title>{t.siteName}</title>
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     {langs.map((l) => (

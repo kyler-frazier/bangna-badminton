@@ -14,7 +14,8 @@ const paths = { th: pathFor('th', ''), en: pathFor('en', ''), zh: pathFor('zh', 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    <!-- Only a redirect: search engines should index the language pages, not this one. -->
+    <meta name="robots" content="noindex" />
     <title>สนามแบดมินตันบางนา</title>
     <script is:inline define:vars={{ paths }}>
       (function () {
