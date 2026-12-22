@@ -19,6 +19,9 @@ permissions:
 jobs:
   analyze:
     name: CodeQL (${{ matrix.language }})
+    # PRs from anyone but the owner (and Dependabot) wait for the owner's OK
+    # before running: the `pr-ci` environment requires his review.
+    environment: ${{ github.event_name == 'pull_request' && !contains(fromJSON('["kyler-frazier", "dependabot[bot]"]'), github.event.pull_request.user.login) && 'pr-ci' || '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
