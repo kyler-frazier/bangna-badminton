@@ -26,6 +26,7 @@ Website for สนามแบดมินตันบางนา (Bangna Badmi
 
 - `npm ci`, `npm run dev` (http://localhost:4321/), `npm run build`, `npm run check` (formatting; `npm run format` fixes it).
 - `main` is protected: every change goes through a pull request (squash merge only), and "Format and build" and "Secret scan" must pass. Merging deploys via `.github/workflows/deploy.yml`. CodeQL also runs on every pull request and push.
+- Collaborators can push branches and open pull requests, but only the owner (code owner) can approve them; a new push needs a fresh approval. Checks on pull requests from anyone but the owner or Dependabot wait for his OK (the `pr-ci` environment).
 - Actions are pinned to commit SHAs with the version in a comment; Dependabot updates them monthly.
 
 ## Hosting
