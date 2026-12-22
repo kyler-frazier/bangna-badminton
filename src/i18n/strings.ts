@@ -46,10 +46,11 @@ export const mapEmbedQuery = 'สนามแบดมินตันบาง�
 export const strings = {
   th: {
     siteName: 'สนามแบดมินตันบางนา',
-    nav: { home: 'หน้าแรก', about: 'เกี่ยวกับเรา', services: 'บริการและราคา', contact: 'ติดต่อเรา' },
+    nav: { home: 'หน้าแรก', about: 'เกี่ยวกับเรา', services: 'บริการ', contact: 'ติดต่อเรา' },
     about: aboutTh,
     aboutPhotoAlt: aboutPhotoAlt.th,
     services: {
+      title: 'บริการและราคา',
       courtTitle: 'ค่าเช่าสนาม',
       courtUnit: 'ต่อสนาม ต่อชั่วโมง',
       courtRates: [
@@ -65,10 +66,11 @@ export const strings = {
   },
   en: {
     siteName: 'Bangna Badminton',
-    nav: { home: 'Home', about: 'About', services: 'Services & Prices', contact: 'Contact' },
+    nav: { home: 'Home', about: 'About', services: 'Services', contact: 'Contact' },
     about: aboutEn,
     aboutPhotoAlt: aboutPhotoAlt.en,
     services: {
+      title: 'Services & Prices',
       courtTitle: 'Court rental',
       courtUnit: 'Per court, per hour',
       courtRates: [
@@ -85,10 +87,11 @@ export const strings = {
   zh: {
     siteName: 'Bangna Badminton', // same as English, no Chinese name
     siteNameLang: 'en',
-    nav: { home: '首页', about: '关于我们', services: '服务与价格', contact: '联系我们' },
+    nav: { home: '首页', about: '关于我们', services: '服务', contact: '联系我们' },
     about: aboutZh,
     aboutPhotoAlt: aboutPhotoAlt.zh,
     services: {
+      title: '服务与价格',
       courtTitle: '场地租用',
       courtUnit: '每片场地每小时',
       courtRates: [
