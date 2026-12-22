@@ -46,24 +46,63 @@ export const mapEmbedQuery = 'สนามแบดมินตันบาง�
 export const strings = {
   th: {
     siteName: 'สนามแบดมินตันบางนา',
-    nav: { home: 'หน้าแรก', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
+    nav: { home: 'หน้าแรก', about: 'เกี่ยวกับเรา', services: 'บริการ', contact: 'ติดต่อเรา' },
     about: aboutTh,
     aboutPhotoAlt: aboutPhotoAlt.th,
+    services: {
+      title: 'บริการและราคา',
+      courtTitle: 'ค่าเช่าสนาม',
+      courtUnit: 'ต่อสนาม ต่อชั่วโมง',
+      courtRates: [
+        { label: 'จันทร์–ศุกร์ 09:00–17:00', price: '120 บาท' },
+        { label: 'จันทร์–ศุกร์ 17:00–24:00', price: '160 บาท' },
+        { label: 'เสาร์–อาทิตย์ และวันหยุดนักขัตฤกษ์', price: '160 บาท' },
+      ],
+      rentalTitle: 'บริการเช่าอุปกรณ์',
+      rentalUnit: 'ต่อชิ้น ต่อครั้ง',
+      rentalItems: [{ label: 'รองเท้าและไม้แบดมินตัน', price: '30 บาท' }],
+    },
     contact: [maps, addressTh, phoneTh],
   },
   en: {
     siteName: 'Bangna Badminton',
-    nav: { home: 'Home', about: 'About', contact: 'Contact' },
+    nav: { home: 'Home', about: 'About', services: 'Services', contact: 'Contact' },
     about: aboutEn,
     aboutPhotoAlt: aboutPhotoAlt.en,
+    services: {
+      title: 'Services & Prices',
+      courtTitle: 'Court rental',
+      courtUnit: 'Per court, per hour',
+      courtRates: [
+        { label: 'Mon–Fri 09:00–17:00', price: '120 baht' },
+        { label: 'Mon–Fri 17:00–24:00', price: '160 baht' },
+        { label: 'Sat–Sun and public holidays', price: '160 baht' },
+      ],
+      rentalTitle: 'Equipment rental',
+      rentalUnit: 'Per item, per session',
+      rentalItems: [{ label: 'Shoes and rackets', price: '30 baht' }],
+    },
     contact: [maps, addressEn, phoneIntl],
   },
   zh: {
     siteName: 'Bangna Badminton', // same as English, no Chinese name
     siteNameLang: 'en',
-    nav: { home: '首页', about: '关于我们', contact: '联系我们' },
+    nav: { home: '首页', about: '关于我们', services: '服务', contact: '联系我们' },
     about: aboutZh,
     aboutPhotoAlt: aboutPhotoAlt.zh,
+    services: {
+      title: '服务与价格',
+      courtTitle: '场地租用',
+      courtUnit: '每片场地每小时',
+      courtRates: [
+        { label: '周一至周五 09:00–17:00', price: '120 泰铢' },
+        { label: '周一至周五 17:00–24:00', price: '160 泰铢' },
+        { label: '周六、周日及公众假期', price: '160 泰铢' },
+      ],
+      rentalTitle: '装备租赁',
+      rentalUnit: '每件每次',
+      rentalItems: [{ label: '球鞋与球拍', price: '30 泰铢' }],
+    },
     contact: [maps, addressEn, phoneIntl],
   },
 } satisfies Record<Lang, unknown>;

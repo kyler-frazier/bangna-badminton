@@ -30,6 +30,39 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedQu
     <p>{t.about}</p>
   </section>
 
+  <section id="services" class="services">
+    <h2>{t.services.title}</h2>
+    <div class="service-group">
+      <div class="service-head">
+        <h3>{t.services.courtTitle}</h3>
+        <span class="service-unit">{t.services.courtUnit}</span>
+      </div>
+      <dl class="price-list">
+        {t.services.courtRates.map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>{r.price}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="service-group">
+      <div class="service-head">
+        <h3>{t.services.rentalTitle}</h3>
+        <span class="service-unit">{t.services.rentalUnit}</span>
+      </div>
+      <dl class="price-list">
+        {t.services.rentalItems.map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>{r.price}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
   <section id="contact" class="contact">
     <h2>{t.nav.contact}</h2>
     <iframe
